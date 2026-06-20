@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" style="height: 40vh;">
+    <div class="hero-content">
+        <h1>Upcoming Events</h1>
+        <p>Join us in celebrating learning, culture, and sports.</p>
+    </div>
+</section>
+
+<section class="container" style="padding: 80px 0;">
+    <div class="card-grid">
+        {% for event in events %}
+        <div class="card scroll-animate">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <span
+                    style="background: var(--primary-color); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">{{
+                    event.type }}</span>
+                <span style="font-size: 0.9rem; color: var(--text-muted);"><i class="far fa-calendar-check"></i> {{
+                    event.date }}</span>
+            </div>
+            <h3 style="margin-bottom: 10px;">{{ event.title }}</h3>
+            <p style="font-size: 0.9rem; color: #555;">{{ event.description }}</p>
+            <button class="btn btn-primary" style="margin-top: 20px; padding: 8px 20px; font-size: 0.9rem;">Register
+                Now</button>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

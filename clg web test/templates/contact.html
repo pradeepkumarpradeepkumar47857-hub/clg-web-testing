@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" style="height: 40vh;">
+    <div class="hero-content">
+        <h1>Contact Us</h1>
+        <p>Get in touch with us for any queries or information.</p>
+    </div>
+</section>
+
+<section class="container" style="padding: 80px 0;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 50px;">
+        <!-- Contact Information -->
+        <div class="scroll-animate">
+            <h2 style="margin-bottom: 30px;">Reach Out to Us</h2>
+            <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 25px;">
+                <div style="font-size: 1.5rem; color: var(--secondary-color);"><i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 5px;">Our Location</h4>
+                    <p>123 Education Lane, Tech City, <br>State - 560001, Country</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 25px;">
+                <div style="font-size: 1.5rem; color: var(--secondary-color);"><i class="fas fa-phone-alt"></i></div>
+                <div>
+                    <h4 style="margin-bottom: 5px;">Call Us</h4>
+                    <p>+1 234 567 890 (Main Office)<br>+1 987 654 321 (Admissions)</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 25px;">
+                <div style="font-size: 1.5rem; color: var(--secondary-color);"><i class="fas fa-envelope"></i></div>
+                <div>
+                    <h4 style="margin-bottom: 5px;">Email Us</h4>
+                    <p>info@gitcollege.edu<br>admissions@gitcollege.edu</p>
+                </div>
+            </div>
+
+            <!-- Map Placeholder -->
+            <div
+                style="height: 300px; background: #eee; border-radius: 12px; margin-top: 40px; display: flex; align-items: center; justify-content: center; color: #888;">
+                <div style="text-align: center;">
+                    <i class="fas fa-map" style="font-size: 3rem; margin-bottom: 10px;"></i>
+                    <p>Google Map Placeholder</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="card scroll-animate">
+            <h2 style="margin-bottom: 30px;">Send a Message</h2>
+            <form action="#" method="POST" style="display: flex; flex-direction: column; gap: 20px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Full Name</label>
+                    <input type="text" placeholder="Enter your name"
+                        style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email Address</label>
+                    <input type="email" placeholder="Enter your email"
+                        style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Subject</label>
+                    <input type="text" placeholder="How can we help?"
+                        style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Message</label>
+                    <textarea rows="5" placeholder="Type your message here..."
+                        style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; resize: none;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" style="height: 40vh;">
+    <div class="hero-content">
+        <h1>Notice Board</h1>
+        <p>Stay updated with the latest campus announcements.</p>
+    </div>
+</section>
+
+<section class="container" style="padding: 80px 0;">
+    <!-- Search Bar -->
+    <div style="margin-bottom: 40px; display: flex; justify-content: center;" class="scroll-animate">
+        <div style="position: relative; width: 100%; max-width: 600px;">
+            <i class="fas fa-search" style="position: absolute; left: 20px; top: 15px; color: var(--text-muted);"></i>
+            <input type="text" id="noticeSearch" placeholder="Search for notices or keywords..."
+                style="width: 100%; padding: 15px 15px 15px 50px; border-radius: 30px; border: 1px solid #ddd; outline: none; font-size: 1rem; box-shadow: var(--shadow);">
+        </div>
+    </div>
+
+    <div class="card-grid">
+        {% for notice in notices %}
+        <div class="card notice-card {% if notice.important %}important{% endif %} scroll-animate">
+            <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="far fa-calendar-alt"></i> {{
+                notice.date }}</span>
+            <h3 style="margin: 10px 0;">{{ notice.title }}</h3>
+            <p style="font-size: 0.95rem; color: #555;">{{ notice.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

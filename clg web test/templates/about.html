@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" style="height: 40vh;">
+    <div class="hero-content">
+        <h1>About Our College</h1>
+        <p>A legacy of excellence in education since 1995.</p>
+    </div>
+</section>
+
+<section class="container" style="padding: 80px 0;">
+    <div style="margin-bottom: 60px;" class="scroll-animate">
+        <h2>Our History</h2>
+        <p style="margin-top: 20px;">Global Institute of Technology was established in 1995 with a vision to create
+            pioneers in technology and engineering. Over the years, we have grown from a small campus to a massive
+            educational hub, housing state-of-the-art labs and world-class faculty.</p>
+    </div>
+
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-bottom: 60px;">
+        <div class="card scroll-animate">
+            <h3 style="color: var(--secondary-color);"><i class="fas fa-eye"></i> Our Vision</h3>
+            <p style="margin-top: 15px;">To be a globally recognized center of excellence in technical education and
+                research, producing ethical and competent professionals.</p>
+        </div>
+        <div class="card scroll-animate">
+            <h3 style="color: var(--secondary-color);"><i class="fas fa-bullseye"></i> Our Mission</h3>
+            <p style="margin-top: 15px;">To provide high-quality education through innovative teaching methods, foster
+                research and development, and build long-lasting industry partnerships.</p>
+        </div>
+    </div>
+
+    <div class="scroll-animate" style="margin-bottom: 60px;">
+        <h2>Key Departments</h2>
+        <div class="card-grid">
+            {% for dept in departments %}
+            <div class="card">
+                <i class="{{ dept.icon }}"
+                    style="font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 15px;"></i>
+                <h3>{{ dept.name }}</h3>
+                <p style="font-size: 0.9rem; margin-top: 10px;">{{ dept.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="scroll-animate">
+        <h2>Our Achievements</h2>
+        <ul style="margin-top: 20px; list-style: inside circle; font-size: 1.1rem; line-height: 2;">
+            <li>Ranked Top 5 in Regional Engineering Excellence Awards.</li>
+            <li>Received 'Innovation in Education' Award 2025.</li>
+            <li>Over 500+ research papers published in international journals last year.</li>
+            <li>100% placement track record for top departments.</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero scroll-animate">
+    <div class="hero-content">
+        <h1>Shape Your Future with Innovation</h1>
+        <p>A hub of academic excellence, research, and holistic development.</p>
+        <a href="/about" class="btn btn-primary">Learn More</a>
+    </div>
+</section>
+
+<!-- Latest Announcements Section -->
+<section class="latest-announcements container" style="padding: 80px 0;">
+    <h2 style="text-align: center; margin-bottom: 40px;">Notice Board Highlights</h2>
+    <div class="card-grid">
+        {% for notice in latest_notices %}
+        <div class="card {% if notice.important %}important{% endif %} scroll-animate">
+            <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="far fa-calendar-alt"></i> {{
+                notice.date }}</span>
+            <h3 style="margin: 10px 0;">{{ notice.title }}</h3>
+            <p style="font-size: 0.95rem; color: #555;">{{ notice.description }}</p>
+            <a href="/notices"
+                style="display: inline-block; margin-top: 15px; color: var(--secondary-color); font-weight: 600;">Read
+                More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        {% endfor %}
+    </div>
+    <div style="text-align: center;">
+        <a href="/notices" class="btn btn-primary">View All Notices</a>
+    </div>
+</section>
+
+<!-- Principal Message Section -->
+<section style="background: var(--bg-color); padding: 80px 0;">
+    <div class="container" style="display: flex; align-items: center; gap: 50px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px;" class="scroll-animate">
+            <img src="/static/images/principal.jpg" alt="Principal"
+                style="border-radius: 12px; box-shadow: var(--shadow);">
+        </div>
+        <div style="flex: 1.5; min-width: 300px;" class="scroll-animate">
+            <h2 style="margin-bottom: 20px;">Welcome Message from our Principal</h2>
+            <p
+                style="font-style: italic; color: #555; margin-bottom: 20px; border-left: 4px solid var(--secondary-color); padding-left: 20px;">
+                "At Global Institute of Technology, we believe in nurturing talent and fostering a spirit of inquiry.
+                Our goal is to empower students with knowledge and skills that resonate with the values of integrity and
+                excellence."
+            </p>
+            <p>Dr. Robert Smith, PhD in Engineering, has been leading our institution for over a decade, focusing on
+                industry-academia collaboration and student success.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Campus Image Banner -->
+<section
+    style="background: url('/static/images/campus_wide.jpg') no-repeat center center/cover; height: 400px; margin-top: 50px;">
+</section>
+{% endblock %}
